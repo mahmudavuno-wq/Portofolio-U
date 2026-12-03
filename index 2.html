@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Muhammad Suryauno Mahmudah | Instructional Designer & EdTech Specialist</title>
+<meta name="description" content="Portofolio Muhammad Suryauno Mahmudah: Instructional Designer, Learning & Development, EdTech, dan Data Analytics." />
+<meta name="theme-color" content="#0A0507" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0A0507;
+    --bg-2:#120809;
+    --surface:#160B0E;
+    --surface-2:#1E1014;
+    --line:rgba(255,77,94,.14);
+    --text:#F6EEF0;
+    --muted:#A99198;
+    --red-1:#FF4D5E;
+    --red-2:#C81D3A;
+    --red-3:#6E0A1F;
+    --grad:linear-gradient(135deg,#FF4D5E 0%,#C81D3A 55%,#6E0A1F 100%);
+    --grad-text:linear-gradient(120deg,#FFB3BB 0%,#FF4D5E 45%,#C81D3A 100%);
+    --todo:#FFD166;
+    --radius:18px;
+    --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+    --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.65;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+    background:radial-gradient(900px 600px at 85% -10%,rgba(200,29,58,.22),transparent 60%),
+               radial-gradient(700px 500px at -10% 40%,rgba(110,10,31,.28),transparent 60%),
+               radial-gradient(800px 600px at 60% 110%,rgba(255,77,94,.12),transparent 60%)}
+  img,svg{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;line-height:1.15}
+  .container{width:min(1140px,92%);margin-inline:auto}
+  .grad-text{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .eyebrow{display:inline-block;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--red-1);font-weight:600;margin-bottom:.6rem}
+  .section{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:88px 0 56px;scroll-snap-align:start;scroll-margin-top:0}
+  .section-head{margin-bottom:26px;max-width:none}
+  .section-head h2{font-size:clamp(1.7rem,3.2vw,2.3rem)}
+  .section-head p{color:var(--muted);margin-top:.8rem}
+  .todo{background:rgba(255,209,102,.16);color:var(--todo);border-radius:4px;padding:0 .3em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;gap:.55rem;padding:.9rem 1.5rem;border-radius:999px;font-weight:600;font-size:.95rem;transition:transform .25s ease,box-shadow .25s ease,background .25s ease,border-color .25s ease;border:1px solid transparent;cursor:pointer}
+  .btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 30px -10px rgba(200,29,58,.7)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 40px -10px rgba(255,77,94,.75)}
+  .btn-ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.02)}
+  .btn-ghost:hover{border-color:var(--red-1);transform:translateY(-2px)}
+
+  /* Nav */
+  header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
+  header.scrolled{background:rgba(10,5,7,.72);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .logo{font-family:var(--serif);font-weight:700;font-size:1.25rem}
+  .nav ul{display:flex;gap:2rem;list-style:none}
+  .nav ul a{font-size:.9rem;color:var(--muted);transition:color .2s}
+  .nav ul a:hover{color:var(--text)}
+  .nav-toggle{display:none;background:none;border:0;color:var(--text);font-size:1.6rem;cursor:pointer}
+
+  /* Hero */
+  .hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding-top:110px;scroll-snap-align:start}
+  .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
+  .hero h1{font-size:clamp(2.8rem,6.4vw,5.2rem);margin-bottom:1.2rem}
+  .role{font-size:clamp(1rem,1.6vw,1.2rem);color:var(--muted);max-width:560px;margin-bottom:2.2rem}
+  .role strong{color:var(--text);font-weight:500}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:1rem}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:2.6rem;color:var(--muted);font-size:.9rem}
+  .hero-meta span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--grad);margin-right:.5rem;vertical-align:middle}
+  .portrait{position:relative;aspect-ratio:4/5;border-radius:28px;background:var(--surface);border:1px solid var(--line);overflow:hidden;display:grid;place-items:center}
+  .portrait::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 120deg,#FF4D5E,#6E0A1F,#C81D3A,#FF4D5E);opacity:.35;filter:blur(40px);animation:spin 14s linear infinite}
+  .portrait-inner{position:relative;text-align:center;padding:2rem}
+  .initials{font-family:var(--serif);font-size:clamp(5rem,10vw,7.5rem);font-weight:700;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+  .portrait-inner p{color:var(--muted);margin-top:.8rem;font-size:.92rem;letter-spacing:.08em;text-transform:uppercase}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .scroll-cue{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);font-size:.75rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:center}
+  .about-text p{color:var(--muted);margin-bottom:1.2rem;font-size:1.02rem}
+  .about-text p strong{color:var(--text);font-weight:500}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;transition:transform .3s,border-color .3s}
+  .stat:hover{transform:translateY(-4px);border-color:rgba(255,77,94,.45)}
+  .stat .num{font-family:var(--serif);font-size:2.8rem;font-weight:700;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+  .stat .label{color:var(--muted);font-size:.88rem;margin-top:.6rem}
+
+  /* Timeline */
+  .timeline{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .timeline::before{display:none;content:"";position:absolute;left:14px;top:8px;bottom:8px;width:1px;background:linear-gradient(to bottom,transparent,rgba(255,77,94,.6),transparent)}
+  .t-item{position:relative}
+  .t-item .card{height:100%}
+  .t-item::before{display:none;content:"";position:absolute;left:7px;top:30px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:2px solid var(--red-1);box-shadow:0 0 0 6px rgba(255,77,94,.12)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;transition:border-color .3s,transform .3s,box-shadow .3s}
+  .card:hover{border-color:rgba(255,77,94,.42);transform:translateY(-3px);box-shadow:0 24px 60px -30px rgba(200,29,58,.55)}
+  .card-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem;align-items:baseline;margin-bottom:.2rem}
+  .card h3{font-size:1.1rem;line-height:1.25}
+  .card .org{color:var(--red-1);font-weight:500;font-size:.95rem}
+  .meta{color:var(--muted);font-size:.84rem;margin-bottom:.7rem}
+  .card ul{list-style:none;display:grid;gap:.4rem}
+  .card li{color:var(--muted);padding-left:1.2rem;position:relative;font-size:.9rem;line-height:1.5}
+  .card li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:6px;border-radius:2px;background:var(--grad)}
+  .card li .todo{white-space:normal}
+
+  /* Grid cards */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .grid .card{display:flex;flex-direction:column}
+  .grid .card ul{margin-top:auto}
+  .tag{display:inline-block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .7rem;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-bottom:.7rem}
+  .tag.hot{border-color:transparent;background:var(--grad);color:#fff}
+
+  /* Skills */
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .skill-group h3{font-size:1.2rem;margin-bottom:1.1rem}
+  .chips{display:flex;flex-wrap:wrap;gap:.6rem}
+  .chip{padding:.55rem 1rem;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font-size:.88rem;color:var(--text);transition:border-color .25s,background .25s}
+  .chip:hover{border-color:var(--red-1);background:rgba(255,77,94,.08)}
+  .lang{margin-top:28px;display:flex;flex-wrap:wrap;gap:1rem 2.4rem;padding:26px 30px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+  .lang strong{color:var(--text);font-weight:500}
+
+  /* Education & Awards */
+  .edu-grid{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:22px}
+  .edu-grid .card ul{margin-top:.2rem}
+  .big-year{font-family:var(--serif);font-size:2.4rem;font-weight:700;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
+
+  /* Contact */
+  .contact{text-align:center}
+  .contact .container{display:flex;flex-direction:column;align-items:center}
+  .contact h2{font-size:clamp(2.4rem,5vw,3.8rem);margin-bottom:1rem}
+  .contact p{color:var(--muted);max-width:560px;margin:0 auto 2.4rem}
+  .contact-links{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem}
+  footer{padding:22px 0;scroll-snap-align:end;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem}
+  footer .container{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+
+
+  /* Navigasi per layer */
+  .dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;gap:14px}
+  .dots a{position:relative;width:10px;height:10px;border-radius:50%;border:1px solid rgba(255,77,94,.55);transition:all .3s ease;display:block}
+  .dots a:hover{background:rgba(255,77,94,.4)}
+  .dots a.active{background:var(--grad);border-color:transparent;transform:scale(1.35);box-shadow:0 0 14px rgba(255,77,94,.6)}
+  .dots a span{position:absolute;right:20px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);opacity:0;pointer-events:none;transition:opacity .25s}
+  .dots a:hover span,.dots a:focus-visible span{opacity:1}
+  .counter{position:fixed;left:24px;bottom:22px;z-index:60;font-size:.78rem;letter-spacing:.16em;color:var(--muted)}
+  .counter b{color:var(--text);font-weight:500}
+  @media (max-width:720px){.dots,.counter{display:none}}
+  /* Footer dibuat sebagai layer kecil di bawah */
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* Responsive */
+  @media (max-width:980px){
+    .hero-grid,.about-grid{grid-template-columns:1fr}
+    .portrait{max-width:380px;margin:0 auto;width:100%}
+    .grid,.skills,.edu-grid,.timeline{grid-template-columns:1fr 1fr}
+    .section{min-height:auto}
+  }
+  @media (max-width:720px){
+    .section{padding:84px 0}
+    .nav ul{position:fixed;inset:76px 0 auto 0;flex-direction:column;gap:0;background:rgba(10,5,7,.96);backdrop-filter:blur(14px);padding:12px 0;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .35s ease;opacity:0;pointer-events:none}
+    .nav ul.open{transform:none;opacity:1;pointer-events:auto}
+    .nav ul a{display:block;padding:14px 6%;font-size:1rem}
+    .nav-toggle{display:block}
+    .grid,.skills,.edu-grid,.timeline{grid-template-columns:1fr}
+    .card{padding:22px}
+    .section{min-height:100svh}
+    html{scroll-snap-type:none}
+    .scroll-cue{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
+  }
+  :focus-visible{outline:2px solid var(--red-1);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <nav class="container nav" aria-label="Navigasi utama">
+    <a href="#hero" class="logo grad-text">MSM.</a>
+    <button class="nav-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="menu">☰</button>
+    <ul id="menu">
+      <li><a href="#tentang">Tentang</a></li>
+      <li><a href="#pengalaman">Pengalaman</a></li>
+      <li><a href="#organisasi">Organisasi</a></li>
+      <li><a href="#proyek">Proyek</a></li>
+      <li><a href="#keahlian">Keahlian</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+  </nav>
+</header>
+
+<nav class="dots" aria-label="Navigasi layer">
+  <a href="#hero" data-layer="hero"><span>Beranda</span></a>
+  <a href="#tentang" data-layer="tentang"><span>Tentang</span></a>
+  <a href="#pengalaman" data-layer="pengalaman"><span>Pengalaman</span></a>
+  <a href="#organisasi" data-layer="organisasi"><span>Organisasi</span></a>
+  <a href="#proyek" data-layer="proyek"><span>Proyek</span></a>
+  <a href="#keahlian" data-layer="keahlian"><span>Keahlian</span></a>
+  <a href="#pendidikan" data-layer="pendidikan"><span>Pendidikan</span></a>
+  <a href="#kontak" data-layer="kontak"><span>Kontak</span></a>
+</nav>
+<div class="counter"><b id="cur">01</b> / 08</div>
+<main>
+<!-- HERO -->
+<section id="hero" class="hero">
+  <div class="container hero-grid">
+    <div class="reveal">
+      <span class="eyebrow">Portofolio Profesional</span>
+      <h1>Muhammad <span class="grad-text">Suryauno</span> Mahmudah</h1>
+      <p class="role"><strong>Instructional Designer</strong> · Learning &amp; Development · EdTech &amp; Data Analytics. Merancang pengalaman belajar yang efektif, interaktif, dan berbasis data.</p>
+      <div class="hero-cta">
+        <a href="#proyek" class="btn btn-primary">Lihat Proyek →</a>
+        <a href="#kontak" class="btn btn-ghost">Hubungi Saya</a>
+      </div>
+      <div class="hero-meta">
+        <span>Jakarta, Indonesia</span>
+        <span>S1 Pendidikan Fisika, UNJ</span>
+        <span>IPK 3,69 / 4,00</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="portrait">
+        <div class="portrait-inner">
+          <div class="initials">MSM</div>
+          <p>Instructional Designer</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="scroll-cue">Scroll</span>
+</section>
+
+<!-- TENTANG -->
+<section id="tentang" class="section">
+  <div class="container about-grid">
+    <div class="reveal about-text">
+      <span class="eyebrow">Tentang Saya</span>
+      <h2 style="font-size:clamp(2rem,4vw,2.9rem);margin-bottom:1.4rem">Pembelajaran yang <span class="grad-text">bermakna</span>, didukung data.</h2>
+      <p>Lulusan S1 Pendidikan Fisika Universitas Negeri Jakarta dengan keahlian dalam <strong>Instructional Design, Corporate Learning &amp; Development (L&amp;D), Educational Technology</strong>, dan <strong>Data Analytics</strong>.</p>
+      <p>Merancang kurikulum dan modul <strong>blended learning berbasis ADDIE</strong>, serta mengintegrasikan <strong>AI Chatbot dan LMS Moodle</strong> untuk pembelajaran yang lebih interaktif.</p>
+      <p>Menguasai <strong>Training Needs Analysis (TNA)</strong>, penyusunan asesmen berbasis <strong>Taksonomi Bloom</strong>, dan visualisasi data dengan <strong>SQL, Tableau, SPSS</strong>, serta <strong>Python</strong>. Peraih <strong>Best Paper Seminar Nasional Saintek 2026</strong>.</p>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><div class="num">3,69</div><div class="label">IPK S1 Pendidikan Fisika, UNJ</div></div>
+      <div class="stat"><div class="num">4</div><div class="label">Pengalaman kerja &amp; fasilitasi</div></div>
+      <div class="stat"><div class="num">6</div><div class="label">Proyek EdTech &amp; data</div></div>
+      <div class="stat"><div class="num">6</div><div class="label">Pengalaman organisasi &amp; volunteer</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PENGALAMAN -->
+<section id="pengalaman" class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Pengalaman Kerja</span>
+      <h2>Dari ruang kelas hingga <span class="grad-text">laboratorium data</span>.</h2>
+    </div>
+    <div class="timeline">
+      <article class="t-item reveal">
+        <div class="card">
+          <div class="card-head"><h3>Guru Praktik / Instructional Designer Trainee</h3><span class="org">SMAN 68 Jakarta &amp; BP3 UNJ</span></div>
+          <div class="meta">Juni – Desember 2025 · Jakarta Pusat</div>
+          <ul>
+            <li>Merancang modul ajar, perangkat evaluasi, dan media pembelajaran interaktif untuk 120 siswa (3 kelas paralel × 40 siswa) berbasis Kurikulum Merdeka.</li>
+            <li>Mengelola manajemen kelas dan fasilitasi instruksional selama 6 bulan, dengan <span class="todo">[tambahkan hasil terukur]</span>.</li>
+            <li>Menyusun instrumen asesmen diagnostik, formatif, dan sumatif untuk mengukur ketercapaian tujuan pembelajaran secara objektif.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="t-item reveal">
+        <div class="card">
+          <div class="card-head"><h3>Web &amp; Educational Content Administrator</h3><span class="org">Program Studi Pendidikan Fisika UNJ</span></div>
+          <div class="meta">Juni 2024 – Desember 2025 · Jakarta Timur</div>
+          <ul>
+            <li>Mengelola website jurusan berbasis WordPress, memastikan ketersediaan informasi akademik dan aksesibilitas 100%.</li>
+            <li>Memproduksi, mempublikasikan, dan mengkurasi konten digital: artikel ilmiah, jurnal pendidikan, dan pengumuman blended learning.</li>
+            <li>Melakukan pemeliharaan sistem secara berkala dan menyelesaikan kendala teknis (troubleshooting).</li>
+          </ul>
+        </div>
+      </article>
+      <article class="t-item reveal">
+        <div class="card">
+          <div class="card-head"><h3>Asisten Praktikum Pemrograman Komputer &amp; Data Raya</h3><span class="org">Laboratorium Fisika FMIPA UNJ</span></div>
+          <div class="meta">Februari 2024 – Januari 2025 · Jakarta Timur</div>
+          <ul>
+            <li>Membimbing dan memfasilitasi praktikum langsung untuk 40 mahasiswa per angkatan: logika pemrograman, data cleaning, dan pemodelan data.</li>
+            <li>Melatih mahasiswa mengubah data mentah menjadi grafik dan diagram informatif serta memandu interpretasinya.</li>
+            <li>Dipercaya sebagai Pemateri Utama Pembekalan UTS 121 Mata Kuliah Data Raya Pemrograman.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="t-item reveal">
+        <div class="card">
+          <div class="card-head"><h3>Tutor &amp; Learning Instructor</h3><span class="org">Bimbel Exist, Bimbel Madani &amp; Privat</span></div>
+          <div class="meta">Februari 2023 – <span class="todo">[isi bulan akhir]</span> · Jakarta</div>
+          <ul>
+            <li>Merancang ringkasan materi, bank soal, dan simulasi ujian yang disesuaikan dengan kemampuan tiap siswa.</li>
+            <li>Melatih berpikir kritis dan problem-solving siswa melalui metode instruksi berbasis studi kasus nyata.</li>
+            <li>Memantau perkembangan siswa dan menyesuaikan strategi pembelajaran, dengan <span class="todo">[tambahkan hasil]</span>.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ORGANISASI -->
+<section id="organisasi" class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Organisasi &amp; Volunteer</span>
+      <h2>Kepemimpinan dan <span class="grad-text">kerja lapangan</span>.</h2>
+    </div>
+    <div class="grid">
+      <article class="card reveal"><span class="tag">Staff Logistik · Jun–Jul 2024</span><h3>Anjangsana Science Club FMIPA 2024</h3>        <ul><li>Menyiapkan venue dan memastikan kebutuhan teknis acara terpenuhi.</li><li>Memastikan kondisi peralatan terjaga sebelum dan sesudah acara.</li><li>Mengatur tata letak venue dan penempatan setiap item selama acara.</li></ul></article>
+      <article class="card reveal"><span class="tag">PANWASLU · Nov 2023 – Mar 2024</span><h3>General Elections Faculty of Mathematics and Sciences</h3>        <ul><li>Melakukan pengawasan pemilu di tingkat fakultas.</li><li>Menyusun dan melaporkan hasil pengawasan aktif.</li><li>Menangani sengketa pemilu di tingkat pusat sesuai prosedur.</li></ul></article>
+      <article class="card reveal"><span class="tag">Staff Logistik · Agu 2023 – Jan 2024</span><h3>Seminar Legislative FMIPA</h3>        <ul><li>Mencatat kebutuhan acara dari setiap staf dan menyusun daftar item yang dibutuhkan.</li><li>Memantau setiap item selama acara untuk memastikan ketersediaan logistik.</li><li>Menjadi penanggung jawab koordinasi logistik agar seminar berjalan efisien.</li></ul></article>
+      <article class="card reveal"><span class="tag">Staff · Apr – Sep 2023</span><h3>CASTLE EXPO 17.0 UNJ</h3>        <ul><li>Mengontrol dan mengelola website pengumpulan artikel ilmiah dan jurnal.</li><li>Menjadi Liaison Officer (LO) untuk divisi Castle, menjembatani koordinasi antardivisi.</li><li>Memastikan <span class="todo">[tambahkan jumlah artikel/jurnal atau pengunjung]</span>.</li></ul></article>
+      <article class="card reveal"><span class="tag hot">Ketua Komisi III dan Aspirasi · Mar 2023 – Mar 2024</span><h3>BLMP Pendidikan Fisika UNJ</h3>        <ul><li>Mengawasi dan memastikan administrasi BLMP berjalan dengan baik dan tertib.</li><li>Mengawasi dan memastikan kinerja BLMP terlaksana sesuai target.</li><li>Menyusun dan melaksanakan survei kinerja dan kepuasan mahasiswa sebagai dasar evaluasi.</li></ul></article>
+      <article class="card reveal"><span class="tag">Kepala Divisi · Mar – Apr 2023</span><h3>Kepala Divisi Logistik</h3>        <ul><li>Mencatat kebutuhan setiap item dan menyusun perencanaan logistik kegiatan.</li><li>Mendistribusikan pekerjaan kepada anggota setiap divisi agar beban kerja seimbang.</li><li>Mengawasi logistik selama kegiatan agar seluruh kebutuhan terpenuhi.</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- PROYEK -->
+<section id="proyek" class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Proyek Unggulan</span>
+      <h2>Desain pembelajaran yang <span class="grad-text">teruji</span>.</h2>
+    </div>
+    <div class="grid">
+      <article class="card reveal"><span class="tag hot">Skripsi / Riset EdTech · Sedang berjalan</span><h3>Penyusunan LMS &amp; Butir Soal Five-Tier</h3>
+        <ul><li>Menyusun LMS dan butir soal five-tier untuk mengidentifikasi miskonsepsi siswa.</li><li>Merancang alur asesmen berjenjang untuk membedakan pemahaman, miskonsepsi, dan ketidaktahuan.</li><li>Menganalisis hasil uji <span class="todo">[tambahkan jumlah responden dan temuan utama]</span>.</li></ul></article>
+      <article class="card reveal"><span class="tag">Skripsi / Riset EdTech</span><h3>E-Learning Blended Learning + AI Chatbot</h3>
+        <ul><li>Mengembangkan e-learning berbasis Moodle terintegrasi AI Chatbot untuk materi Fluida Statis.</li><li>Menerapkan model ADDIE sebagai kerangka perancangan produk.</li><li>Uji coba pada 40 siswa SMA untuk mengukur efektivitas media dan pemahaman konsep.</li></ul></article>
+      <article class="card reveal"><span class="tag">Independent Project · SQL &amp; Tableau</span><h3>Dashboard Learning Analytics</h3>
+        <ul><li>Membangun dashboard visualisasi hasil belajar siswa dengan SQL dan Tableau.</li><li>Mengidentifikasi topik yang belum dikuasai siswa dari hasil analisis data.</li><li>Memberikan rekomendasi perbaikan instruksional berbasis temuan data.</li></ul></article>
+      <article class="card reveal"><span class="tag">Independent Project</span><h3>Media Pembelajaran Interaktif</h3>
+        <ul><li>Merancang media digital interaktif untuk pendidikan fisika: materi terstruktur dan representasi visual.</li><li>Menyusun konten instruksional dan alur pembelajaran yang mudah diakses.</li><li>Mengintegrasikan latihan interaktif dan evaluasi formatif untuk pembelajaran mandiri.</li></ul></article>
+      <article class="card reveal"><span class="tag">Collaborative Project · Physics Education</span><h3>Electromagnetic Wave 3D Visualization</h3>
+        <ul><li>Merancang visualisasi interaktif orientasi tegak lurus medan listrik, medan magnet, dan arah rambat.</li><li>Mengubah materi fisika yang kompleks menjadi representasi visual yang mudah dipahami.</li><li>Berperan <span class="todo">[tambahkan peran spesifik Anda]</span> dalam pengembangan proyek.</li></ul></article>
+      <article class="card reveal"><span class="tag">Collaborative Project</span><h3>STEM-Robotics Training for Science Teachers</h3>
+        <ul><li>Berkolaborasi merancang program pelatihan robotika berbasis STEM untuk guru sains.</li><li>Mengembangkan aktivitas pembelajaran interaktif yang mengintegrasikan sains, teknologi, teknik, dan matematika.</li><li>Merancang pendekatan berorientasi praktik agar guru mampu memasukkan robotika ke pembelajaran.</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- KEAHLIAN -->
+<section id="keahlian" class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Keahlian</span>
+      <h2>Alat dan metode yang <span class="grad-text">saya kuasai</span>.</h2>
+    </div>
+    <div class="skills">
+      <div class="card reveal skill-group"><h3>Instructional Design &amp; L&amp;D</h3>
+        <div class="chips"><span class="chip">ADDIE</span><span class="chip">SAM</span><span class="chip">Dick &amp; Carey</span><span class="chip">Backward Design</span><span class="chip">Training Needs Analysis</span><span class="chip">Taksonomi Bloom</span><span class="chip">Microlearning</span><span class="chip">Evaluasi Kirkpatrick</span></div></div>
+      <div class="card reveal skill-group"><h3>EdTech &amp; Digital Tools</h3>
+        <div class="chips"><span class="chip">Moodle LMS</span><span class="chip">WordPress</span><span class="chip">Canva</span><span class="chip">CapCut</span><span class="chip">AI Prompt Engineering</span><span class="chip">Chatbot Integration</span><span class="chip">Articulate Storyline</span></div></div>
+      <div class="card reveal skill-group"><h3>Data &amp; Analytics</h3>
+        <div class="chips"><span class="chip">SQL</span><span class="chip">Tableau</span><span class="chip">SPSS</span><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">Data Visualization</span><span class="chip">Excel &amp; Google Sheets</span></div></div>
+    </div>
+    <div class="lang reveal"><span><strong>Bahasa Indonesia</strong> — Native</span><span><strong>Bahasa Inggris</strong> — Intermediate (TEP/TOEFL 518)</span></div>
+  </div>
+</section>
+
+<!-- PENDIDIKAN & PENCAPAIAN -->
+<section id="pendidikan" class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Pendidikan &amp; Pencapaian</span>
+      <h2>Fondasi akademik dan <span class="grad-text">pengakuan</span>.</h2>
+    </div>
+    <div class="edu-grid">
+      <div class="card reveal"><h3>Pendidikan</h3><div class="meta">Universitas Negeri Jakarta (UNJ)</div>
+        <div class="big-year">2026</div><p class="meta" style="margin-top:.6rem">S1 Pendidikan Fisika<br/>IPK 3,69 / 4,00</p></div>
+      <div class="card reveal"><h3>Sertifikasi &amp; Pelatihan</h3>
+        <ul><li>Sertifikasi Microteaching, BP3 UNJ (2025)</li><li>Understanding Research Methods, Coursera (2024)</li><li>Interactive eLearning &amp; Assessment with Edulastic, Coursera (2024)</li><li>Google Data Analytics Professional Certificate, Coursera (2023)</li><li>Fundamentals of Project Planning &amp; Management, Coursera (2023)</li></ul></div>
+      <div class="card reveal"><h3>Penghargaan &amp; Prestasi</h3>
+        <ul><li>Best Paper &amp; Presenter 2026, Seminar Nasional Saintek 2026</li><li>Peserta Karya Terbaik 2024, Physics Edu 2024</li><li>Penerima Beasiswa SCG Sharing the Dream <span class="todo">[tambahkan tahun]</span></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAK -->
+<section id="kontak" class="section contact">
+  <div class="container reveal">
+    <span class="eyebrow">Kontak</span>
+    <h2>Mari berkolaborasi <span class="grad-text">merancang belajar</span>.</h2>
+    <p>Terbuka untuk peluang di bidang Instructional Design, Learning &amp; Development, EdTech, dan Data Analytics.</p>
+    <div class="contact-links">
+      <a href="mailto:mahmudavuno@gmail.com" class="btn btn-primary">mahmudavuno@gmail.com</a>
+      <a href="tel:+6285175187650" class="btn btn-ghost">085175187650</a>
+      <a href="https://linkedin.com/in/muhammadsuryaunomahmudah" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <span>© <span id="year"></span> Muhammad Suryauno Mahmudah. Dibangun dengan HTML, CSS, dan JavaScript.</span>
+    <a href="#top">Kembali ke atas ↑</a>
+  </div>
+</footer>
+
+<script>
+  // Header berubah saat di-scroll
+  const header = document.getElementById('top');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 24);
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // Menu mobile
+  const toggle = document.querySelector('.nav-toggle');
+  const menu = document.getElementById('menu');
+  toggle.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+    toggle.textContent = open ? '✕' : '☰';
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    menu.classList.remove('open'); toggle.setAttribute('aria-expanded', false); toggle.textContent = '☰';
+  }));
+
+  // Animasi muncul saat scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+
+  // Layer aktif: highlight titik navigasi & penghitung
+  const layers=[...document.querySelectorAll('main > section')];
+  const dotLinks=[...document.querySelectorAll('.dots a')];
+  const cur=document.getElementById('cur');
+  const layerIO=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){
+      const idx=layers.indexOf(e.target);
+      dotLinks.forEach((a,i)=>a.classList.toggle('active',i===idx));
+      if(cur) cur.textContent=String(idx+1).padStart(2,'0');
+    }});
+  },{threshold:0.55});
+  layers.forEach(l=>layerIO.observe(l));
+
+  // Panah atas/bawah (atau PageUp/PageDown) pindah satu layer
+  window.addEventListener('keydown',(e)=>{
+    if(['ArrowDown','PageDown'].includes(e.key)||['ArrowUp','PageUp'].includes(e.key)){
+      if(e.target.closest('input,textarea')) return;
+      const y=window.scrollY+window.innerHeight/2;
+      let idx=layers.findIndex(l=>l.offsetTop<=y && l.offsetTop+l.offsetHeight>y);
+      if(idx<0) idx=0;
+      const next=['ArrowDown','PageDown'].includes(e.key)?idx+1:idx-1;
+      if(layers[next]){ e.preventDefault(); layers[next].scrollIntoView({behavior:'smooth',block:'start'}); }
+    }
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
